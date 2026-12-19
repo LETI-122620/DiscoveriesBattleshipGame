@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discoveries Battleship Game</title>
+<style>
+:root{--bg:#f3ede0;--ink:#13263a;--sea:#0f3d5e;--rope:#a8863f;--card:#fbf8f0;--line:#d8cdb2}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1b2b;--ink:#ece4cf;--sea:#7fb2d6;--rope:#d1ad5c;--card:#102639;--line:#24415a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Times New Roman",serif}
+a{color:var(--sea)}
+header{background:var(--sea);color:#f6efdc;padding:3rem 1.2rem 2.5rem;text-align:center}
+@media (prefers-color-scheme:dark){header{background:#0f3d5e}}
+header h1{margin:0 0 .4rem;font-size:clamp(2rem,6vw,3.4rem);letter-spacing:.02em}
+header p{margin:0;font-style:italic;font-size:1.15rem}
+pre.ship{display:inline-block;text-align:left;margin:1.2rem 0 0;font-size:.8rem;line-height:1.15;color:#e6d39a}
+nav{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.4rem}
+nav a{color:#f6efdc;border:1px solid #e6d39a;padding:.4rem 1rem;border-radius:3px;text-decoration:none}
+nav a:hover,nav a:focus-visible{background:#e6d39a;color:#13263a}
+main{max-width:860px;margin:0 auto;padding:2rem 1.2rem 3rem}
+h2{border-bottom:2px solid var(--rope);padding-bottom:.3rem;margin-top:2.6rem}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left}
+th{background:var(--sea);color:#f6efdc}
+.ship{display:grid;grid-template-columns:150px 1fr;gap:1.2rem;align-items:start;padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.ship img{width:100%;border-radius:3px;border:1px solid var(--line)}
+.ship h3{margin:0 0 .2rem}
+.size{color:var(--rope);font-weight:bold}
+@media (max-width:560px){.ship{grid-template-columns:1fr}.ship img{max-width:240px}}
+footer{text-align:center;padding:1.5rem;border-top:1px solid var(--line);font-size:.9rem}
+a:focus-visible{outline:3px solid var(--rope);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Discoveries Battleship Game</h1>
+  <p>Do Tejo ao fim do mundo: leva a tua frota à vitória!</p>
+<pre class="ship" aria-hidden="true">                 |    |    |
+                )_)  )_)  )_)
+               )___))___))___)\
+              )____)____)_____)\\
+            _____|____|____|____\\\__
+   ---------\                   /---------
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre>
+  <nav>
+    <a href="apidocs/index.html">Javadoc</a>
+    <a href="project-info.html">Relatórios Maven</a>
+    <a href="https://github.com/LETI-122620/DiscoveriesBattleshipGame">Repositório</a>
+  </nav>
+</header>
+<main>
+  <h2>Grupo: Amêijoas Alérgicas ETI</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Nome</th><th>Número</th></tr>
+    <tr><td>Henrique Catarino</td><td>129799</td></tr>
+    <tr><td>Rafael Assunção</td><td>129792</td></tr>
+    <tr><td>Miguel Ferreira</td><td>122620</td></tr>
+  </table></div>
+
+  <h2>Tipos de navios</h2>
+  <p>Nesta versão, a Batalha Naval passa-se no tempo das Descobertas. Os navios clássicos foram substituídos por embarcações dos Descobrimentos portugueses. Cada jogador tem uma frota de navios numa grelha de 10x10.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Clássica</th><th>Descobrimentos</th><th>English</th><th>Quadrados</th><th>Nº</th></tr>
+    <tr><td>Porta-aviões</td><td>Galeão</td><td>Galleon</td><td>5</td><td>1</td></tr>
+    <tr><td>Navio de 4 canhões</td><td>Fragata</td><td>Frigate</td><td>4</td><td>1</td></tr>
+    <tr><td>Navio de 3 canhões</td><td>Nau</td><td>Carrack</td><td>3</td><td>2</td></tr>
+    <tr><td>Navio de 2 canhões</td><td>Caravela</td><td>Caravel</td><td>2</td><td>3</td></tr>
+    <tr><td>Submarino</td><td>Barca</td><td>Barge</td><td>1</td><td>4</td></tr>
+  </table></div>
+
+  <h2>A frota dos Descobrimentos</h2>
+  <div class="ship"><img src="galeao.jpg" alt="Galeão"><div><h3>Galeão</h3><span class="size">5 quadrados</span><p>Grande navio à vela do século XVI, usado no comércio de longa distância e como navio de guerra pela sua artilharia. <a href="https://pt.wikipedia.org/wiki/Gale%C3%A3o">Wikipedia</a></p></div></div>
+  <div class="ship"><img src="fragata.jpg" alt="Fragata"><div><h3>Fragata</h3><span class="size">4 quadrados</span><p>Navio de guerra rápido e manobrável, usado em escolta, reconhecimento e patrulha. <a href="https://pt.wikipedia.org/wiki/Fragata">Wikipedia</a></p></div></div>
+  <div class="ship"><img src="Nau.jpg" alt="Nau"><div><h3>Nau</h3><span class="size">3 quadrados</span><p>Símbolo da expansão marítima portuguesa: navio robusto de alto bordo e três mastros, no qual Vasco da Gama chegou à Índia em 1497. <a href="https://pt.wikipedia.org/wiki/Nau_(embarca%C3%A7%C3%A3o)">Wikipedia</a></p></div></div>
+  <div class="ship"><img src="caravela.jpg" alt="Caravela"><div><h3>Caravela</h3><span class="size">2 quadrados</span><p>O navio mais icónico dos Descobrimentos. Com velas latinas e casco leve, navegava à bolina e foi fundamental na exploração da costa africana. <a href="https://pt.wikipedia.org/wiki/Caravela">Wikipedia</a></p></div></div>
+  <div class="ship"><img src="barca.jpg" alt="Barca"><div><h3>Barca</h3><span class="size">1 quadrado</span><p>Embarcação pequena e tradicional, usada no início da exploração da costa africana, antes da caravela. <a href="https://pt.wikipedia.org/wiki/Barca_(embarca%C3%A7%C3%A3o)">Wikipedia</a></p></div></div>
+
+  <h2>Regras do jogo</h2>
+  <h3>Tabuleiros e posicionamento</h3>
+  <ul>
+    <li>Cada jogador tem duas grelhas de 10x10: o seu mar, com a frota, e o mar do adversário, onde regista os tiros.</li>
+    <li>Os navios ficam na horizontal ou na vertical.</li>
+    <li>Os navios não se podem tocar, nem nas diagonais, mas podem encostar às bordas da grelha.</li>
+  </ul>
+  <h3>Combate</h3>
+  <ul>
+    <li>Os jogadores jogam à vez e, em cada turno, fazem uma rajada de três tiros, indicando <code>(linha, coluna)</code>.</li>
+    <li>O resultado de cada tiro é <b>Água</b>, <b>Tiro</b> (indica o navio atingido) ou <b>Afundado</b>.</li>
+  </ul>
+  <h3>Vitória</h3>
+  <p>Vence quem afundar primeiro todos os navios da frota adversária.</p>
+</main>
+<footer>Engenharia de Software, Iscte, 2026/2027</footer>
+</body>
+</html>
