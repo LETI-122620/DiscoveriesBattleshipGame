@@ -77,7 +77,7 @@ O jogo da Batalha Naval da época dos Descobrimentos segue a mecânica tradicion
 * Cada jogador dispõe de **duas grelhas quadriculadas de 10x10 quadrados** (linhas de 0 a 9 e colunas de 0 a 9):
   * **O seu mar:** onde posiciona a sua própria frota secretamente.
   * **O mar do adversário:** onde vai registando os tiros efetuados e os navios inimigos localizados/afundados.
-* Cada frota é composta por **10 navios** (1 Galeão, 1 Fragata, 2 Naus, 3 Caravelas e 4 Barcas).
+* Cada frota é composta por **11 navios** (1 Galeão, 1 Fragata, 2 Naus, 3 Caravelas e 4 Barcas).
 * Os navios podem ser orientados **horizontalmente ou verticalmente**.
 * **Regra de contacto:** Os navios **não se podem tocar entre si** em nenhuma circunstância (nem em lados contíguos nem nas diagonais), embora possam encostar às margens e bordas da grelha.
 
@@ -91,8 +91,7 @@ O jogo da Batalha Naval da época dos Descobrimentos segue a mecânica tradicion
 * O jogador atacante anota esses resultados na sua grelha de exploração para planear as rajadas seguintes.
 
 ### 3. Condição de Vitória
-* Vence a partida o primeiro jogador que conseguir **afundar a totalidade dos 10 navios** da frota adversária.
-a
+* Vence a partida o primeiro jogador que conseguir **afundar a totalidade dos 11 navios** da frota adversária.
 
 
 # ⚓ Discoveries Battleship Game
@@ -109,4 +108,3 @@ a
 ```
 
 > Do Tejo ao fim do mundo: leva a tua frota à vitória!
-
