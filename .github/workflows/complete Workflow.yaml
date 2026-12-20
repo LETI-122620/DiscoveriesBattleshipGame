@@ -1,0 +1,101 @@
+name: Complete CI/CD Workflow
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  ci-cd:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      # 1. Checkout do código (fetch-depth: 0 para análise completa no SonarQube)
+      - name: Checkout do código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar JDK 21 e cache do Maven
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      # 2. Verificar dependências
+      - name: Verificar dependências
+        run: mvn -B dependency:resolve dependency:tree
+
+      # 3. Compilar o projeto
+      - name: Compilar o projeto
+        run: mvn -B clean compile
+
+      # 4. Executar os testes unitários
+      - name: Executar testes unitários
+        run: mvn -B test
+
+      # 5. Validar a qualidade do código no SonarQube Cloud (Quality Gate)
+      - name: Análise e Quality Gate no SonarQube Cloud
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+            -Dsonar.host.url=https://sonarcloud.io \
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }} \
+            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }} \
+            -Dsonar.qualitygate.wait=true
+
+      # Necessário para criar target/Battleship-1.0-SNAPSHOT.jar e target/lib
+      - name: Empacotar JAR e copiar dependências
+        run: mvn -B package -DskipTests
+
+      # 6. Construir a imagem Docker
+      - name: Construir imagem Docker
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+        run: docker build -t "$DOCKERHUB_USERNAME/battleship-game:latest" .
+
+      # 7. Publicar a imagem no Docker Hub
+      - name: Login e publicação no Docker Hub
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+          docker push "$DOCKERHUB_USERNAME/battleship-game:latest"
+
+      # 8. Atualizar a documentação no GitHub Pages
+      - name: Gerar site Maven e Javadoc
+        run: mvn -B site
+
+      - name: Preservar index.html personalizado (se existir)
+        run: |
+          if [ -f site-extra/index.html ]; then
+            cp site-extra/index.html docs/index.html
+          fi
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Carregar artefacto do GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
